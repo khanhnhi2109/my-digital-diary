@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dear diary ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Sacramento&display=swap');
+:root{--pink:#e7a9bf;--rose:#c97898;--deep:#98516f;--pale:#fff3f7;--blush:#f9e1e9;--line:#f0d1dc;--ink:#604653;--muted:#a78391;--white:#fffdfd;--shadow:0 12px 35px #bd7c9620}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#fff8fa,#fcebf1 55%,#fff7f9);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1120px;margin:auto;padding:28px 22px 60px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.brand{font-family:'Sacramento',cursive;font-size:clamp(48px,8vw,82px);line-height:1;color:var(--deep);text-align:center;margin:25px 0 4px}
+.subtitle{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.08em}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#f9dfe8,#fff3f7 55%,#f6dbe6);border:1px solid #f1d2dd;border-radius:28px;padding:32px 22px 28px;box-shadow:var(--shadow);margin:25px 0 22px;text-align:center}
+.hero:before,.hero:after{content:"୨୧";position:absolute;color:#d58ba7;font-size:40px;opacity:.65}
+.hero:before{left:25px;top:18px}.hero:after{right:25px;bottom:12px}
+.hero h1{font:italic 500 clamp(24px,4vw,36px) 'Playfair Display',serif;margin:8px 0;color:var(--deep)}
+.hero p{margin:0;color:#a36d82;font-size:13px}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0}
+.date-pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--deep);font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:999px;padding:9px 14px;font-size:12px;font-weight:700;transition:.2s}
+.btn:hover{background:var(--pale);transform:translateY(-1px)}
+.btn.primary{background:var(--rose);color:white;border-color:var(--rose)}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+.card{background:#fffdfd;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font:600 20px 'Playfair Display',serif;color:var(--deep);margin:0 0 14px}
+.card h2 small{font:400 11px 'DM Sans',sans-serif;color:var(--muted);display:block;margin-top:4px;letter-spacing:.04em}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calendar-head strong{font:600 16px 'Playfair Display',serif;color:var(--deep)}
+.arrow{border:0;background:var(--pale);color:var(--deep);width:28px;height:28px;border-radius:50%;font-size:17px}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.weekdays span{font-size:10px;color:var(--muted);padding:6px 0}
+.day{border:0;background:transparent;color:var(--ink);height:31px;border-radius:50%;font-size:11px;position:relative}
+.day:hover{background:var(--pale)}.day.selected{background:var(--rose);color:#fff;font-weight:700}
+.day.today:not(.selected){outline:1px solid var(--pink)}
+.day.has-entry:after{content:"";position:absolute;bottom:2px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--pink)}
+.day.selected.has-entry:after{background:white}
+.mood-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.mood{border:1px solid var(--line);background:white;border-radius:13px;padding:10px 4px;color:var(--muted);font-size:11px}
+.mood span{display:block;font-size:20px;margin-bottom:4px}
+.mood.active{background:var(--pale);border-color:var(--rose);color:var(--deep);box-shadow:inset 0 0 0 1px var(--rose)}
+.field{width:100%;border:1px solid var(--line);background:#fffafb;border-radius:12px;padding:11px 12px;color:var(--ink);outline:none}
+.field:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f9e1e966}
+textarea.field{resize:vertical;min-height:115px;line-height:1.65}
+.label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.section{margin-bottom:20px}
+.section-title{display:flex;align-items:center;gap:9px;font:600 19px 'Playfair Display',serif;color:var(--deep);margin-bottom:11px}
+.section-title .num{display:grid;place-items:center;width:27px;height:27px;background:var(--pale);border-radius:50%;font:600 11px 'DM Sans';color:var(--rose)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photo-zone{border:1.5px dashed #e8b8ca;border-radius:15px;padding:18px;text-align:center;background:#fff8fa;color:var(--muted);font-size:12px}
+.photo-zone input{max-width:100%;margin-top:10px;font-size:11px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:9px;margin-top:12px}
+.photo{position:relative;background:#fff;padding:6px 6px 18px;box-shadow:0 3px 12px #9e60741c;transform:rotate(-1deg)}
+.photo:nth-child(even){transform:rotate(1.5deg)}
+.photo img{width:100%;height:105px;object-fit:cover;display:block}
+.photo button{position:absolute;right:4px;top:4px;border:0;background:#fffdfde8;color:var(--deep);border-radius:50%;width:23px;height:23px}
+.quote{background:linear-gradient(120deg,#fff2f6,#fce5ed);border-radius:16px;padding:18px;text-align:center;color:var(--deep)}
+.quote p{font:italic 500 18px 'Playfair Display',serif;margin:0 0 8px}
+.quote small{color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.music-frame{width:100%;height:152px;border:0;border-radius:13px;background:#f9eaf0}
+.music-help{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+.footer{text-align:center;color:#b88b9c;font:italic 16px 'Playfair Display',serif;padding:18px}
+.status{font-size:11px;color:var(--muted);min-height:16px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sidebar .card{margin:0}.brand{margin-top:18px}}
+@media(max-width:520px){.shell{padding:18px 13px 40px}.sidebar{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hero:before{left:12px}.hero:after{right:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topline"><span>♡ a little space for me</span><span id="todayLabel"></span></div>
+  <div class="brand">dear diary</div>
+  <div class="subtitle">LITTLE MOMENTS · BIG FEELINGS · MY STORY</div>
+  <header class="hero">
+    <div style="font-size:23px;color:#cc87a2">✿ ୨୧ ✿</div>
+    <h1>“Collecting moments, not perfection.”</h1>
+    <p>Every day is a page worth keeping.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="date-pill">♡ <span id="dateLabel"></span></div>
+    <div class="actions">
+      <button class="btn" id="todayBtn">Today</button>
+      <button class="btn" id="exportBtn">Export entries</button>
+      <button class="btn primary" id="saveBtn">Save this day ♡</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <div class="calendar-head"><button class="arrow" id="prevMonth">‹</button><strong id="monthLabel"></strong><button class="arrow" id="nextMonth">›</button></div>
+        <div class="weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+        <div class="days" id="calendarDays"></div>
+        <p class="music-help">♡ Dots mark days with saved diary entries.</p>
+      </section>
+      <section class="card">
+        <h2>today's mood <small>How does your heart feel?</small></h2>
+        <div class="mood-list" id="moodList">
+          <button class="mood" data-mood="Happy"><span>☀️</span>Happy</button>
+          <button class="mood" data-mood="Calm"><span>☁️</span>Calm</button>
+          <button class="mood" data-mood="Loved"><span>💕</span>Loved</button>
+          <button class="mood" data-mood="Grateful"><span>🌷</span>Grateful</button>
+          <button class="mood" data-mood="Sad"><span>🌧️</span>Sad</button>
+          <button class="mood" data-mood="Tired"><span>🌙</span>Tired</button>
+          <button class="mood" data-mood="Excited"><span>🦋</span>Excited</button>
+          <button class="mood" data-mood="Anxious"><span>🫧</span>Anxious</button>
+          <button class="mood" data-mood="Hopeful"><span>✨</span>Hopeful</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>a little reminder <small>Words to keep close</small></h2>
+        <div class="quote"><p id="quoteText">“You are allowed to grow at your own pace.”</p><small id="quoteAuthor">a note to self</small></div>
+        <button class="btn" id="newQuote" style="width:100%;margin-top:10px">Another little quote ↻</button>
+      </section>
+    </aside>
+
+    <main>
+      <section class="card">
+        <h2>today's story ♡ <small>Write freely. This space is yours.</small></h2>
+        <div class="section">
+          <div class="section-title"><span class="num">01</span> The little highlights</div>
+          <label class="label" for="highlights">What happened today?</label>
+          <textarea class="field" id="highlights" placeholder="A little recap of my day..."></textarea>
+        </div>
+        <div class="section">
+          <div class="section-title"><span class="num">02</span> Inside my mind</div>
+          <label class="label" for="thoughts">Thoughts, feelings & everything in between</label>
+          <textarea class="field" id="thoughts" style="min-height:180px" placeholder="Dear diary, today I..."></textarea>
+        </div>
+        <div class="section">
+          <div class="section-title"><span class="num">03</span> Little things I loved</div>
+          <label class="label" for="loved">What made me smile?</label>
+          <textarea class="field" id="loved" placeholder="The coffee was lovely, a kind message, the pretty sky..."></textarea>
+        </div>
+        <div class="section">
+          <div class="section-title"><span class="num">04</span> Gratitude corner</div>
+          <div class="two">
+            <div><label class="label" for="thanks1">I'm grateful for...</label><input class="field" id="thanks1" placeholder="Something or someone ♡"></div>
+            <div><label class="label" for="thanks2">One more thing...</label><input class="field" id="thanks2" placeholder="A little blessing"></div>
+          </div>
+          <div style="margin-top:10px"><label class="label" for="thanks3">And also...</label><input class="field" id="thanks3" placeholder="Even the smallest thing counts"></div>
+        </div>
+        <div class="section">
+          <div class="section-title"><span class="num">05</span> Photo memories</div>
+          <div class="photo-zone">୨୧ &nbsp; Keep a little piece of today here.<br><input type="file" id="photoInput" accept="image/*" multiple></div>
+          <div class="photos" id="photoGallery"></div>
+        </div>
+        <div class="section">
+          <div class="section-title"><span class="num">06</span> The soundtrack</div>
+          <label class="label" for="musicUrl">Spotify song / playlist link</label>
+          <input class="field" id="musicUrl" placeholder="Paste a Spotify track or playlist link">
+          <div id="musicEmbed" style="margin-top:10px"></div>
+          <p class="music-help">Paste a Spotify link, then save the day. The player appears here when the link is supported.</p>
+        </div>
+        <div class="section" style="margin-bottom:0">
+          <div class="section-title"><span class="num">07</span> A note for tomorrow</div>
+          <label class="label" for="tomorrow">One gentle intention</label>
+          <textarea class="field" id="tomorrow" placeholder="Tomorrow, I want to..."></textarea>
+        </div>
+      </section>
+      <div class="status" id="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <div class="footer">be gentle with yourself, darling ♡</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'dearDiaryCoquetteEntries_v1';
+const quotes = [
+  ['You are allowed to grow at your own pace.','a note to self'],
+  ['Small steps still move you forward.','little reminder'],
+  ['Make room for the life you dream about.','for your future self'],
+  ['There is beauty in beginning again.','a gentle thought'],
+  ['You do not have to bloom all at once.','be patient, darling'],
+  ['Notice the little things. One day, you will look back and realize they were the big things.','memory keeper'],
+  ['Give yourself the same kindness you give to others.','with love']
+];
+let selectedDate = new Date(); selectedDate.setHours(12,0,0,0);
+let entries = loadEntries(); let currentPhotos = [];
+const fields = ['highlights','thoughts','loved','thanks1','thanks2','thanks3','musicUrl','tomorrow'];
+function keyFor(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function loadEntries(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}catch(e){return {}}}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(entries))}
+function pretty(d){return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+function renderCalendar(){
+ const y=selectedDate.getFullYear(),m=selectedDate.getMonth();
+ $('monthLabel').textContent=selectedDate.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ $('calendarDays').innerHTML='';
+ const first=new Date(y,m,1).getDay(), count=new Date(y,m+1,0).getDate(), today=keyFor(new Date());
+ for(let i=0;i<first;i++){const blank=document.createElement('span');$('calendarDays').append(blank)}
+ for(let n=1;n<=count;n++){
+  const d=new Date(y,m,n,12),k=keyFor(d),b=document.createElement('button');b.className='day'+(k===keyFor(selectedDate)?' selected':'')+(k===today?' today':'')+(entries[k]?' has-entry':'');b.textContent=n;b.title=pretty(d);b.onclick=()=>{selectedDate=d;loadDay()};$('calendarDays').append(b)
+ }
+}
+function renderMusic(url){
+ const holder=$('musicEmbed');holder.innerHTML='';
+ if(!url)return;
+ let id='',type='track';
+ const match=url.match(/open\.spotify\.com\/(track|playlist|album|episode|show)\/([A-Za-z0-9]+)/);
+ if(match){type=match[1];id=match[2]}
+ if(id){const iframe=document.createElement('iframe');iframe.className='music-frame';iframe.src=`https://open.spotify.com/embed/${type}/${id}?utm_source=generator&theme=0`;iframe.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';iframe.loading='lazy';holder.append(iframe)}
+ else {const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Open music link ↗';a.style.color='var(--deep)';holder.append(a)}
+}
+function renderPhotos(){
+ $('photoGallery').innerHTML='';
+ currentPhotos.forEach((src,i)=>{const wrap=document.createElement('div');wrap.className='photo';const img=document.createElement('img');img.src=src;const del=document.createElement('button');del.textContent='×';del.title='Remove photo';del.onclick=()=>{currentPhotos.splice(i,1);renderPhotos()};wrap.append(img,del);$('photoGallery').append(wrap)})
+}
+function loadDay(){
+ const k=keyFor(selectedDate),data=entries[k]||{};
+ $('dateLabel').textContent=pretty(selectedDate);$('todayLabel').textContent=selectedDate.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ fields.forEach(id=>$(id).value=data[id]||'');
+ currentPhotos=[...(data.photos||[])];renderPhotos();renderMusic(data.musicUrl||'');
+ document.querySelectorAll('.mood').forEach(b=>b.classList.toggle('active',b.dataset.mood===(data.mood||'')));
+ renderCalendar();$('status').textContent=entries[k]?'Saved entry loaded ♡':'A fresh page for a new day ♡';
+}
+function saveDay(){
+ const k=keyFor(selectedDate),old=entries[k]||{};
+ const data={};fields.forEach(id=>data[id]=$(id).value.trim());
+ data.mood=document.querySelector('.mood.active')?.dataset.mood||'';
+ data.photos=currentPhotos;data.updatedAt=new Date().toISOString();
+ if(Object.values(data).some(v=>Array.isArray(v)?v.length:v!=='')){entries[k]=data}else{delete entries[k]}
+ try{persist();renderCalendar();$('status').textContent='Saved with love ♡'}catch(e){$('status').textContent='Could not save: browser storage may be full. Try removing some photos.'}
+ renderMusic(data.musicUrl);
+}
+document.querySelectorAll('.mood').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));b.classList.add('active')}));
+$('prevMonth').onclick=()=>{selectedDate=new Date(selectedDate.getFullYear(),selectedDate.getMonth()-1,1,12);renderCalendar()};
+$('nextMonth').onclick=()=>{selectedDate=new Date(selectedDate.getFullYear(),selectedDate.getMonth()+1,1,12);renderCalendar()};
+$('todayBtn').onclick=()=>{selectedDate=new Date();selectedDate.setHours(12,0,0,0);loadDay()};
+$('saveBtn').onclick=saveDay;
+$('newQuote').onclick=()=>{const q=quotes[Math.floor(Math.random()*quotes.length)];$('quoteText').textContent='“'+q[0]+'”';$('quoteAuthor').textContent=q[1]};
+$('photoInput').addEventListener('change',async e=>{
+ const files=[...e.target.files];for(const file of files){if(!file.type.startsWith('image/'))continue;const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});currentPhotos.push(data)}
+ renderPhotos();e.target.value='';
+});
+$('musicUrl').addEventListener('change',()=>renderMusic($('musicUrl').value.trim()));
+$('exportBtn').onclick=()=>{
+ const blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dear-diary-backup.json';a.click();URL.revokeObjectURL(url);$('status').textContent='Your diary backup is ready ♡';
+};
+loadDay();
+</script>
+</body>
+</html>
